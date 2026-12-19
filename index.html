@@ -365,7 +365,7 @@ for(const id of["sendWa","sendMail"])$(id).addEventListener("click",e=>{if(!$("a
 upd();
 $("yr").textContent=new Date().getFullYear();
 /* Inline player: works when the site is hosted on your own domain (Netlify etc.). On claude.ai, Drive players are blocked, so the link opens instead. */
-const canEmbed=!onClaude&&location.protocol!=="file:";
+const canEmbed=false; /* every tile opens the video straight in Google Drive, like the approved version */
 const lb=$("lb"),box=lb.querySelector(".box");
 const close=()=>{lb.classList.remove("on");box.innerHTML=""};
 $("lbx").addEventListener("click",close);lb.addEventListener("click",e=>{if(e.target===lb)close()});
