@@ -25,6 +25,7 @@ a{color:inherit}
 .hl{font-weight:700;letter-spacing:.02em;background:linear-gradient(90deg,#4f8cff,#9fd0ff 60%,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .tagna{display:inline-block;vertical-align:middle;font:600 14px Inter,sans-serif;letter-spacing:.02em;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;margin-left:8px}
 </style>
+<script data-goatcounter="https://rnaiedits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -365,6 +366,11 @@ for(const id of["sendWa","sendMail"])$(id).addEventListener("click",e=>{if(!$("a
 upd();
 $("yr").textContent=new Date().getFullYear();
 /* Inline player: works when the site is hosted on your own domain (Netlify etc.). On claude.ai, Drive players are blocked, so the link opens instead. */
+/* Visitor stats (GoatCounter): count which video people open */
+document.addEventListener("click",e=>{const a=e.target.closest("a.tile,#reel,#sendWa,#sendMail,.ways a");if(!a||!window.goatcounter||!goatcounter.count)return;
+ const m=(a.href||"").match(/\/file\/d\/([^/]+)/);const sec=a.closest("section");
+ const label=a.id==="reel"?"showreel":a.id==="sendWa"||/wa\.me/.test(a.href)?"whatsapp":a.id==="sendMail"||/mail/.test(a.href)?"gmail":/^tel:/.test(a.href)?"phone":(sec&&sec.querySelector("h2,h3")?sec.querySelector("h2,h3").textContent.trim():"video")+(m?" / "+m[1].slice(0,8):"");
+ goatcounter.count({path:"click: "+label,title:label,event:true});},true);
 const canEmbed=false; /* every tile opens the video straight in Google Drive, like the approved version */
 const lb=$("lb"),box=lb.querySelector(".box");
 const close=()=>{lb.classList.remove("on");box.innerHTML=""};
